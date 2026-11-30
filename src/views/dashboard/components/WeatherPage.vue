@@ -209,7 +209,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import Button from "@/components/ui/Button.vue";
 import type { LocationResult, WeatherResponse } from "@/core/interface/LocationResult";
 import WeatherSection from "@/views/dashboard/components/WeatherSection.vue";
@@ -404,6 +404,10 @@ watch(
 );
 
 fetchWeather();
+
+onMounted(() => {
+  void appStore.getLocations();
+});
 
 weatherRefreshTimer = window.setInterval(fetchWeather, 5 * 60 * 1000);
 
